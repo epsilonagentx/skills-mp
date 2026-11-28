@@ -36,7 +36,7 @@ Apply the **deletion test** to anything you suspect is shallow: would deleting i
 
 ### 2. Present candidates as an HTML report
 
-Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
+Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Don't open it yourself: tell the user its absolute path and let them open it in the browser they choose. An opener command (`xdg-open`, `open`, `start`) hands the file to whatever app the machine has set for HTML, which may not be a browser.
 
 The report is plain HTML with an **inline `<style>` block** and **hand-built diagrams** (divs and inline SVG): no scripts and nothing loaded from the network, so it opens offline. Build it from the scaffold in [HTML-REPORT.md](HTML-REPORT.md). Draw a boxes-and-arrows SVG when relationships are graph-shaped (call graphs, dependencies, sequences), and something more editorial when it fits better (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
 

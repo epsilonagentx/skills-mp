@@ -29,7 +29,7 @@ Where it is confusable with siblings:
 
 None to run it. If `GLOSSARY.md` or ADRs in `docs/adr/` exist, it reads them and uses your domain's own nouns. A candidate then reads as "deepen the Order intake module," not "refactor the FooBarHandler."
 
-It writes in two places. The report goes to `<tmpdir>/architecture-review-<timestamp>.html`, outside the repo. During the grilling loop it adds or sharpens terms in `GLOSSARY.md`, and creates that file if it does not exist. It also offers to record a rejected candidate as an ADR, so a future run does not suggest it again.
+It writes in two places. The report goes to `<tmpdir>/architecture-review-<timestamp>.html`, outside the repo. The skill prints that path but does not open the file, so you choose the browser. During the grilling loop it adds or sharpens terms in `GLOSSARY.md`, and creates that file if it does not exist. It also offers to record a rejected candidate as an ADR, so a future run does not suggest it again.
 
 ## Depth, and the report that hunts for it
 
@@ -64,6 +64,10 @@ Yes. Say so when you invoke it ("don't grill me, just show the report"). This is
 **The report opened as unstyled raw HTML with no diagrams. What happened?**
 
 Most likely it came from an older version of the skill. Those loaded Tailwind and Mermaid from CDNs, so a blocked network, an offline machine, or a security hook that demanded SRI hashes broke the page with no error. The report no longer loads anything. Its styles are an inline `<style>` block and its diagrams are hand-built SVG, so it opens offline exactly as written. Regenerate the report. If a new one still comes out unstyled, the agent dropped the scaffold's style block, so ask it to rebuild the page from the scaffold.
+
+**Why doesn't it open the report for me?**
+
+Opening a file from the agent hands it to whatever app the machine has set for HTML, and that is not always a browser. On one tester's machine, the report opened in the ChatGPT app. The report describes your codebase, so the skill prints the path and leaves the choice of app to you.
 
 **Why are the diagrams hand-drawn instead of Mermaid?**
 
@@ -102,6 +106,7 @@ The skill does not ship a good answer. People often ask for a `TYPESCRIPT.md` wi
 - The candidates name your domain's concepts, not invented class names: "the Order intake module," not "the FooBarHandler."
 - The candidates are in files you edited recently, not in parts of the repo nobody touches.
 - No code changed during the run. The only new file is the HTML report in your temp directory.
+- It prints the report's absolute path and launches no app. You open the file yourself.
 - The report opens styled and with its diagrams while you are offline. It has no `<script>` tag and no URL that points outside the file.
 - It stops after the report and asks which candidate you want. It does not continue on its own.
 - Each card explains the payoff as locality or leverage, and says which tests get simpler, not just "this is cleaner."
