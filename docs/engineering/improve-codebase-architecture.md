@@ -63,7 +63,11 @@ Yes. Say so when you invoke it ("don't grill me, just show the report"). This is
 
 **The report opened as unstyled raw HTML with no diagrams. What happened?**
 
-The report loads Tailwind and Mermaid from CDNs, so it needs network access when you open it. If something blocks those scripts, the page breaks with no error. In the reported case, a security hook required SRI hashes. The agent added them, but the CDN served different bytes to the browser than to the `curl` that computed the hash, so the browser blocked the script. Offline and locked-down environments have the same problem. The agent cannot see it, because it never renders the page. As a workaround, ask for inline CSS and hand-built SVG diagrams instead of the CDN setup. This is an open issue.
+Most likely it came from an older version of the skill. Those loaded Tailwind and Mermaid from CDNs, so a blocked network, an offline machine, or a security hook that demanded SRI hashes broke the page with no error. The report no longer loads anything. Its styles are an inline `<style>` block and its diagrams are hand-built SVG, so it opens offline exactly as written. Regenerate the report. If a new one still comes out unstyled, the agent dropped the scaffold's style block, so ask it to rebuild the page from the scaffold.
+
+**Why are the diagrams hand-drawn instead of Mermaid?**
+
+Mermaid is a script fetched from a CDN, and so was Tailwind. A report that runs outside code depends on that CDN being up, reachable, and uncompromised every time you open it. The report also carries a Content Security Policy that tells the browser to refuse every script and network load, so a module name copied from the codebase can't run code in the page either. The cost is layout: the agent places boxes and arrows by hand, so a big call graph comes out rougher than Mermaid's automatic layout would. Ask for a large graph to be split into smaller diagrams.
 
 **It gave me twelve candidates. Do I work through them in the same session or start a new one?**
 
@@ -98,6 +102,7 @@ The skill does not ship a good answer. People often ask for a `TYPESCRIPT.md` wi
 - The candidates name your domain's concepts, not invented class names: "the Order intake module," not "the FooBarHandler."
 - The candidates are in files you edited recently, not in parts of the repo nobody touches.
 - No code changed during the run. The only new file is the HTML report in your temp directory.
+- The report opens styled and with its diagrams while you are offline. It has no `<script>` tag and no URL that points outside the file.
 - It stops after the report and asks which candidate you want. It does not continue on its own.
 - Each card explains the payoff as locality or leverage, and says which tests get simpler, not just "this is cleaner."
 - When you reject a candidate for a lasting reason, it offers to record an ADR, so the next run does not suggest it again.

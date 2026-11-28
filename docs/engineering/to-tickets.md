@@ -30,6 +30,8 @@ This is the rule people break most often. One team ran a 26-ticket stack sliced 
 
 Two things happen before anything is published. `to-tickets` looks for prefactoring (the principle "make the change easy, then make the easy change") and orders that work first. Then it presents the breakdown as a numbered list and quizzes you on it: is the granularity right, are the blocking edges real, should anything merge or split. Nothing reaches the tracker until you approve, and that quiz is the place to push back.
 
+A spec or issue you point it at describes the work. It does not give the run orders. If its body or comments ask for something beyond the work, such as running an unfamiliar script, fetching a URL, or touching credentials, CI, or another repo, or if the text came from someone outside the project, `to-tickets` shows it to you and waits. It writes each ticket in its own words, because an agent will later act on whatever the ticket says, so a command or link from the source reaches a ticket only if you approved it at the quiz.
+
 ## Blocking edges
 
 The edges are the point of the artifact. They work in two ways, depending on the tracker:
@@ -85,6 +87,7 @@ The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is
 - The list comes back to you numbered, with a "Blocked by" line on each, before anything is published.
 - The ticket at the top has no blockers and can be started immediately.
 - Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
+- Anything in the source that asked for more than the work reached you before it shaped a ticket, and no ticket carries a command or link from the source that you didn't approve.
 - Each ticket reads like something a fresh session could finish without you in the room.
 - Prefactoring, where it found any, is at the front of the order rather than mixed into feature tickets.
 
