@@ -22,6 +22,30 @@ If you want to keep up with changes to these skills, and any new ones I create, 
 
 [Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
 
+## Installing this fork
+
+This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Install it in Claude Code from its own marketplace. The **Installation** section below describes the upstream repo, not this fork.
+
+```bash
+claude plugin marketplace add 'epsilonagentx/skills-mp#feature/review-skills-mp'
+claude plugin install mattpocock-skills@epsilonagentx
+```
+
+Inside a Claude Code session, the same two steps are `/plugin marketplace add epsilonagentx/skills-mp#feature/review-skills-mp` and `/plugin install mattpocock-skills@epsilonagentx`. Wherever Claude Code asks for the marketplace source, give it `epsilonagentx/skills-mp#feature/review-skills-mp`. The `#feature/review-skills-mp` part pins the branch that carries this fork's security changes, because the fork's `main` mirrors upstream.
+
+This installs nine skills: `grill-me`, `grilling`, `tdd`, `code-review`, `to-spec`, `improve-codebase-architecture`, and the three they call (`codebase-design`, `domain-modeling`, `setup-matt-pocock-skills`). Run one with the plugin prefix, for example `/mattpocock-skills:grill-me`.
+
+To pick up changes pushed to the branch, run both commands below, then restart Claude Code:
+
+```bash
+claude plugin marketplace update epsilonagentx
+claude plugin update mattpocock-skills@epsilonagentx
+```
+
+Don't also install `mattpocock-skills@claude-plugins-official` or run `scripts/link-skills.sh`: either one gives you every skill twice.
+
+In each project where you use `to-spec`, run `/mattpocock-skills:setup-matt-pocock-skills` once first, so `to-spec` knows where to publish specs.
+
 ## Installation (30-second setup)
 
 A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.

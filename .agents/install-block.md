@@ -21,6 +21,32 @@ Sources (2026-10-08): Codex `core-plugins/src/manager.rs`; Copilot [cli-config-d
 
 Nobody has run Auggie, Droid, Qwen or Goose against this repo, so they stay on skills.sh until someone does.
 
+## This fork
+
+`epsilonagentx/skills-mp` installs from its own marketplace, `epsilonagentx`, pinned to the `feature/review-skills-mp` branch. On that branch `plugin.json` lists nine skills and no `version`, so an install follows the branch's commits. The fork's `README.md` carries this block in its own section, above the upstream install section.
+
+<canonical-block name="this-fork">
+
+```bash
+claude plugin marketplace add 'epsilonagentx/skills-mp#feature/review-skills-mp'
+claude plugin install mattpocock-skills@epsilonagentx
+```
+
+Inside a Claude Code session, the same two steps are `/plugin marketplace add epsilonagentx/skills-mp#feature/review-skills-mp` and `/plugin install mattpocock-skills@epsilonagentx`. Wherever Claude Code asks for the marketplace source, give it `epsilonagentx/skills-mp#feature/review-skills-mp`. The `#feature/review-skills-mp` part pins the branch that carries this fork's security changes, because the fork's `main` mirrors upstream.
+
+This installs nine skills: `grill-me`, `grilling`, `tdd`, `code-review`, `to-spec`, `improve-codebase-architecture`, and the three they call (`codebase-design`, `domain-modeling`, `setup-matt-pocock-skills`). Run one with the plugin prefix, for example `/mattpocock-skills:grill-me`.
+
+To pick up changes pushed to the branch, run both commands below, then restart Claude Code:
+
+```bash
+claude plugin marketplace update epsilonagentx
+claude plugin update mattpocock-skills@epsilonagentx
+```
+
+Don't also install `mattpocock-skills@claude-plugins-official` or run `scripts/link-skills.sh`: either one gives you every skill twice.
+
+</canonical-block>
+
 ## Claude Code
 
 <canonical-block name="claude-code">
