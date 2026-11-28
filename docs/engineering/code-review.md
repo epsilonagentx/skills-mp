@@ -60,7 +60,7 @@ One answer is to remove Claude Code's built-in skills entirely. That saves a lot
 
 **Its sub-agents keep invoking `/code-review` again and spawn more agents.**
 
-This is a known open bug. Several people have reproduced it, in more than one harness. The Standards and Spec prompts do not forbid delegation, so a sub-agent can find the skill again and fan out again. One report reached more than 50 agents. The fix people have applied on forks is one line appended to both sub-agent briefs: "Do not invoke `/code-review` or spawn additional agents: perform this review directly." Some prefer to handle it at the harness level so every skill inherits the guard. Neither is in the shipped skill yet. If you run this unattended, watch the agent count.
+Earlier versions had this bug, and several people reproduced it in more than one harness. The Standards and Spec briefs did not forbid delegation, so a sub-agent could find the skill again and fan out again. One report reached more than 50 agents. Both briefs now end with the line "Do not invoke `/code-review` or spawn additional agents: perform this review directly." If a run still fans out, the model ignored that line, so watch the agent count when you run it unattended.
 
 **Should I run it in the same [session](https://www.aihero.dev/ai-coding-dictionary/session) that wrote the code?**
 
@@ -85,6 +85,7 @@ No. It diffs `<fixed-point>...HEAD`. The three-dot form measures from the merge-
 ## It's working if
 
 - It refuses to start on a bad ref or an empty diff, before any sub-agent is spawned.
+- It runs two sub-agents (one when there is no spec), and neither starts another.
 - The report arrives as two separate blocks under `## Standards` and `## Spec`, not one merged list.
 - Every Standards finding names either a rule in one of your repo's files or one of the twelve smells, with the hunk quoted; every Spec finding quotes a line of the spec.
 - The closing summary gives a worst issue per axis and declines to pick an overall winner.

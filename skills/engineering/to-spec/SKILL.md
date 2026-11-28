@@ -16,7 +16,9 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below. Leave out secrets and private details even when they came up in the conversation: tokens, keys, passwords, internal hostnames and URLs, and customer or personal names. A published spec may be public, and editing it later doesn't erase what was there.
+
+4. Show the user the full draft and where it will be published (the repo for a GitHub or GitLab tracker, the file path for local markdown), then wait for their OK. Publish it to the project issue tracker only after they approve, with any changes they asked for. Apply the `ready-for-agent` triage label: no further triage is needed.
 
 <spec-template>
 

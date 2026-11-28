@@ -1,6 +1,6 @@
 ## What it does
 
-`to-spec` turns the conversation you have just had into a **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, and publishes it to your issue tracker as a single issue.
+`to-spec` turns the conversation you have just had into a **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, shows you the draft, and publishes it to your issue tracker as a single issue once you approve.
 
 It does not interview you. When you reach for it, the deciding is already done. So it synthesises what is known (from the thread, the codebase, your `GLOSSARY.md` and ADRs) and does not start a new round of questions. The spec records decisions you already made. It is not a place to make new ones.
 
@@ -41,6 +41,9 @@ It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, a
 **Why does the spec get the `ready-for-agent` label? I don't want an agent implementing off it.**
 The label means "no further triage needed": the document is complete enough for an agent to work from. It marks an input, not a work order. But [AFK](https://www.aihero.dev/ai-coding-dictionary/afk) agents that poll for `ready-for-agent` cannot see that difference. They will try to build the whole spec in one run instead of picking up the ticket slices. This is the most-reported problem with the skill. Until it changes, exclude the parent spec explicitly in your AFK agent's prompt, or remove the label after `/to-tickets` has run.
 
+**Will it publish something I said in the chat, like a pasted token?**
+It is told not to. Tokens, keys, passwords, internal hostnames and URLs, and customer or personal names stay out of the spec even when they came up in the conversation. It also shows you the whole draft and where it will go before it publishes anything, so that is the place to check. On a public repo an issue is public the moment it is created, and editing it afterwards does not erase the first version. If you would rather nothing leave your machine, pick local markdown as the tracker during setup.
+
 **Why not go straight from grilling to `/to-tickets` and skip the spec?**
 Often you should. The spec is worth its step only on multi-session work. Its value is that the tickets are disposable and the spec is not. Each ticket is sized for one fresh context window and then gets deleted or closed, while the spec stays as the one place that records the reasoning behind them. On a single-session change, that gives you nothing, and you pay for an extra synthesis step where the [model](https://www.aihero.dev/ai-coding-dictionary/model) can drift. Go from grilling to `/implement`.
 
@@ -66,6 +69,8 @@ A tracker issue may not return a very large spec in full, and there is no local 
 
 - It starts writing instead of asking you a new round of questions.
 - It shows you the seams before it writes, and proposes as few as it can.
+- It shows you the whole draft and the repo or path it will publish to, and publishes nothing until you say so.
+- No token, password, internal hostname, or customer name from the conversation appears in it.
 - It uses your project's nouns, not generic product-management boilerplate.
 - You remember making every decision in it. It invented nothing to fill a section.
 - The out-of-scope section lists real things. The things you refused are usually the most useful lines on the page.
