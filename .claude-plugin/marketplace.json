@@ -1,10 +1,10 @@
 {
-  "name": "mattpocock",
+  "name": "epsilonagentx",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "epsilonagentx",
+    "url": "https://github.com/epsilonagentx/skills-mp"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "A fork of Matt Pocock's skills for real engineering, trimmed to the skills in use, as an installable Claude Code plugin.",
   "plugins": [
     {
       "name": "mattpocock-skills",
